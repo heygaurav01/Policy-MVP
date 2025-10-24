@@ -1,0 +1,20 @@
+{
+  "sample_act.pdf": {
+    "jurisdiction": "India",
+    "doc_type": "Act",
+    "source_url": "https://example.gov.in/acts/sample_act.pdf",
+    "status": "Active"
+  },
+  "sample_regulation.pdf": {
+    "jurisdiction": "Maharashtra",
+    "doc_type": "Regulation",
+    "source_url": "https://example.gov.in/regulations/sample_regulation.pdf",
+    "status": "Active"
+  },
+  "sample_policy.pdf": {
+    "jurisdiction": "Karnataka",
+    "doc_type": "Policy",
+    "source_url": "https://example.gov.in/policies/sample_policy.pdf",
+    "status": "Draft"
+  }
+}

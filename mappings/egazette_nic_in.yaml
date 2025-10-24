@@ -1,0 +1,92 @@
+# Mapping configuration for egazette.nic.in
+# Official Gazette of India
+
+name: "eGazette - India"
+base_url: "https://egazette.nic.in"
+jurisdiction: "India"
+source_type: "Website"
+
+# Scraping configuration
+scraping:
+  # PDF link patterns
+  pdf_patterns:
+    - "//a[contains(@href, 'WriteReadData')]/@href"
+    - "//a[contains(@href, '.pdf')]/@href"
+  
+  # Metadata selectors
+  metadata:
+    title: "//div[@class='gazette-title']/text()"
+    date: "//div[@class='gazette-date']/text()"
+    number: "//div[@class='gazette-number']/text()"
+  
+  # Search parameters
+  search:
+    url: "https://egazette.nic.in/Search/Search.aspx"
+    params:
+      category: "Central Acts"
+      from_date: "01/01/2020"
+      to_date: "31/12/2024"
+
+# Document type mapping
+doc_type_mapping:
+  "Notification": "Notification"
+  "Act": "Act"
+  "Ordinance": "Order"
+  "Rules": "Rule"
+  "Regulation": "Regulation"
+
+# Section heading patterns
+section_patterns:
+  - pattern: "^PART\\s+[IVXLCDM]+"
+    level: 1
+    type: "part"
+  
+  - pattern: "^Section\\s+\\d+"
+    level: 2
+    type: "section"
+  
+  - pattern: "^Rule\\s+\\d+"
+    level: 2
+    type: "rule"
+  
+  - pattern: "^\\(\\d+\\)"
+    level: 3
+    type: "subsection"
+
+# Metadata extraction rules
+metadata_rules:
+  # Date patterns
+  enactment_date:
+    - pattern: "dated\\s+(\\d{1,2}[/-]\\d{1,2}[/-]\\d{4})"
+      format: "%d/%m/%Y"
+    - pattern: "(\\d{1,2}\\s+\\w+,?\\s+\\d{4})"
+      format: "%d %B, %Y"
+  
+  # Notification number
+  notification_number:
+    - pattern: "S\\.O\\.\\s+(\\d+)\\(E\\)"
+    - pattern: "G\\.S\\.R\\.\\s+(\\d+)\\(E\\)"
+  
+  # Ministry/Department
+  department:
+    - pattern: "MINISTRY OF ([A-Z\\s]+)"
+    - pattern: "DEPARTMENT OF ([A-Z\\s]+)"
+  
+  # Status
+  status:
+    - pattern: "published"
+      value: "Active"
+    - pattern: "superseded"
+      value: "Superseded"
+
+# Processing options
+processing:
+  ocr_languages: ["eng", "hin"]
+  min_text_threshold: 50
+  extract_tables: true
+  extract_images: true
+  
+# Rate limiting
+rate_limit:
+  requests_per_minute: 30
+  delay_between_requests: 2

@@ -1,0 +1,77 @@
+# Mapping configuration for legislative.gov.in
+# Indian Parliament legislation website
+
+name: "Legislative Department - India"
+base_url: "https://legislative.gov.in"
+jurisdiction: "India"
+source_type: "Website"
+
+# Scraping configuration
+scraping:
+  # PDF link patterns
+  pdf_patterns:
+    - "//a[contains(@href, '.pdf')]/@href"
+    - "//a[contains(text(), 'Download')]/@href"
+  
+  # Metadata selectors
+  metadata:
+    title: "//h1[@class='title']/text()"
+    date: "//span[@class='date']/text()"
+    type: "//span[@class='doc-type']/text()"
+  
+  # Pagination
+  pagination:
+    next_page: "//a[@class='next']/@href"
+    max_pages: 100
+
+# Document type mapping
+doc_type_mapping:
+  "Central Act": "Act"
+  "Ordinance": "Order"
+  "Amendment": "Amendment"
+  "Rules": "Rule"
+
+# Section heading patterns (regex)
+section_patterns:
+  - pattern: "^CHAPTER\\s+[IVXLCDM]+"
+    level: 1
+    type: "chapter"
+  
+  - pattern: "^Section\\s+\\d+"
+    level: 2
+    type: "section"
+  
+  - pattern: "^\\(\\d+\\)"
+    level: 3
+    type: "subsection"
+
+# Metadata extraction rules
+metadata_rules:
+  # Date patterns
+  enactment_date:
+    - pattern: "enacted on (\\d{1,2}\\s+\\w+\\s+\\d{4})"
+      format: "%d %B %Y"
+    - pattern: "(\\d{4})"
+      format: "%Y"
+      precision: "year"
+  
+  # Jurisdiction detection
+  jurisdiction:
+    - pattern: "Government of India"
+      value: "India"
+    - pattern: "Parliament of India"
+      value: "India"
+  
+  # Status detection
+  status:
+    - pattern: "in force"
+      value: "Active"
+    - pattern: "repealed"
+      value: "Repealed"
+
+# Processing options
+processing:
+  ocr_languages: ["eng", "hin"]
+  min_text_threshold: 100
+  extract_tables: true
+  extract_images: false

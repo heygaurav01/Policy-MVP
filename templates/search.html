@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Search - Legislation & Policy Pipeline{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-search"></i> Search Documents</h1>
+        <p>Full-text search across all documents</p>
+    </div>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for legislation, policies, keywords..." class="search-input">
+            <button onclick="performSearch()" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+
+        <div id="searchResults" class="search-results">
+            <p class="search-hint">
+                <i class="fas fa-info-circle"></i>
+                Enter keywords to search across all documents. Try searching for act names, dates, or specific terms.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+// Search on Enter key
+searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        performSearch();
+    }
+});
+
+async function performSearch() {
+    const query = searchInput.value.trim();
+    
+    if (!query) {
+        searchResults.innerHTML = '<p class="search-hint"><i class="fas fa-info-circle"></i> Please enter a search term</p>';
+        return;
+    }
+    
+    // Show loading
+    searchResults.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Searching...</div>';
+    
+    try {
+        const response = await axios.get(`/api/search?q=${encodeURIComponent(query)}`);
+        const documents = response.data.documents;
+        
+        if (documents.length === 0) {
+            searchResults.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>No results found</h3>
+                    <p>Try different keywords or check your spelling</p>
+                </div>
+            `;
+            return;
+        }
+        
+        searchResults.innerHTML = `
+            <div class="search-header">
+                <h3>Found ${documents.length} result${documents.length !== 1 ? 's' : ''}</h3>
+            </div>
+            ${documents.map(doc => `
+                <div class="search-result-card">
+                    <h3><a href="/document/${doc.id}">${doc.title}</a></h3>
+                    <div class="document-meta">
+                        <span class="badge badge-${doc.status.toLowerCase()}">${doc.status}</span>
+                        <span><i class="fas fa-tag"></i> ${doc.doc_type}</span>
+                        <span><i class="fas fa-calendar"></i> ${new Date(doc.created_at).toLocaleDateString()}</span>
+                    </div>
+                    ${doc.summary ? `<p class="search-summary">${doc.summary}</p>` : ''}
+                </div>
+            `).join('')}
+        `;
+        
+    } catch (error) {
+        console.error('Search error:', error);
+        searchResults.innerHTML = '<p class="error"><i class="fas fa-exclamation-circle"></i> Search failed. Please try again.</p>';
+    }
+}
+</script>
+{% endblock %}
