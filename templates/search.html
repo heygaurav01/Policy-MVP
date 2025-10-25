@@ -3,25 +3,90 @@
 {% block title %}Search - Legislation & Policy Pipeline{% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="page-header">
-        <h1><i class="fas fa-search"></i> Search Documents</h1>
-        <p>Full-text search across all documents</p>
-    </div>
-
-    <div class="search-container">
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search for legislation, policies, keywords..." class="search-input">
-            <button onclick="performSearch()" class="btn btn-primary">
-                <i class="fas fa-search"></i> Search
-            </button>
+<!-- Hero Search Section -->
+<div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-white/20 backdrop-blur-lg rounded-3xl mb-6 shadow-2xl">
+                <i class="fas fa-search text-4xl"></i>
+            </div>
+            <h1 class="text-5xl font-extrabold mb-4">Search Documents</h1>
+            <p class="text-xl text-blue-100">
+                Powerful full-text search across all legislation and policy documents
+            </p>
         </div>
 
-        <div id="searchResults" class="search-results">
-            <p class="search-hint">
-                <i class="fas fa-info-circle"></i>
+        <!-- Search Box -->
+        <div class="relative">
+            <div class="relative group">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-600 rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
+                <div class="relative flex items-center bg-white rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="pl-6 pr-4">
+                        <i class="fas fa-search text-2xl text-gray-400"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for legislation, policies, keywords, dates..." 
+                        class="flex-1 py-6 px-2 text-lg text-gray-800 placeholder-gray-400 focus:outline-none"
+                        autocomplete="off"
+                    >
+                    <button 
+                        onclick="performSearch()" 
+                        class="m-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+                    >
+                        <i class="fas fa-search mr-2"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Suggestions -->
+            <div class="mt-4 flex flex-wrap gap-2 justify-center">
+                <span class="text-white/80 text-sm">Try:</span>
+                <button onclick="quickSearch('Act 2024')" class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 transition-all duration-200 text-sm font-medium">
+                    Act 2024
+                </button>
+                <button onclick="quickSearch('regulation')" class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 transition-all duration-200 text-sm font-medium">
+                    Regulation
+                </button>
+                <button onclick="quickSearch('policy')" class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 transition-all duration-200 text-sm font-medium">
+                    Policy
+                </button>
+                <button onclick="quickSearch('amendment')" class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 transition-all duration-200 text-sm font-medium">
+                    Amendment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Section -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div id="searchResults">
+        <!-- Initial State -->
+        <div class="text-center py-20">
+            <div class="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full mb-8">
+                <i class="fas fa-search text-6xl text-gray-400"></i>
+            </div>
+            <h3 class="text-3xl font-bold text-gray-800 mb-4">Start Your Search</h3>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
                 Enter keywords to search across all documents. Try searching for act names, dates, or specific terms.
             </p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <div class="flex items-center space-x-2 px-4 py-2 bg-blue-50 rounded-lg">
+                    <i class="fas fa-lightbulb text-blue-600"></i>
+                    <span class="text-sm text-gray-700">Search by title, content, or keywords</span>
+                </div>
+                <div class="flex items-center space-x-2 px-4 py-2 bg-purple-50 rounded-lg">
+                    <i class="fas fa-filter text-purple-600"></i>
+                    <span class="text-sm text-gray-700">Filter by type and status</span>
+                </div>
+                <div class="flex items-center space-x-2 px-4 py-2 bg-green-50 rounded-lg">
+                    <i class="fas fa-bolt text-green-600"></i>
+                    <span class="text-sm text-gray-700">Instant results</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>

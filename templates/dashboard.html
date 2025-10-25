@@ -3,174 +3,418 @@
 {% block title %}Dashboard - Legislation & Policy Pipeline{% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="page-header">
-        <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
-        <p>Overview of your document collection</p>
+<!-- Hero Header -->
+<div class="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Dashboard</h1>
+                <p class="text-xl text-blue-100">Overview of your document collection</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="w-20 h-20 bg-white/20 backdrop-blur-lg rounded-2xl flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-chart-line text-4xl"></i>
+                </div>
+            </div>
+        </div>
     </div>
+</div>
 
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
     <!-- Statistics Cards -->
-    <div class="stats-grid" id="statsGrid">
-        <div class="stat-card">
-            <div class="stat-icon">
-                <i class="fas fa-file-alt"></i>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Total Documents Card -->
+        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300 hover:shadow-3xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-file-alt text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalDocs">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-blue-100 text-sm font-medium mt-1">Total Documents</div>
+                </div>
             </div>
-            <div class="stat-content">
-                <div class="stat-value" id="totalDocs">-</div>
-                <div class="stat-label">Total Documents</div>
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon">
-                <i class="fas fa-list"></i>
-            </div>
-            <div class="stat-content">
-                <div class="stat-value" id="totalSections">-</div>
-                <div class="stat-label">Sections</div>
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon">
-                <i class="fas fa-tags"></i>
-            </div>
-            <div class="stat-content">
-                <div class="stat-value" id="totalEntities">-</div>
-                <div class="stat-label">Entities</div>
+            <div class="flex items-center text-blue-100 text-sm">
+                <i class="fas fa-arrow-up mr-2"></i>
+                <span>All time</span>
             </div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon">
-                <i class="fas fa-link"></i>
+        <!-- Sections Card -->
+        <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300 hover:shadow-3xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-list text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalSections">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-purple-100 text-sm font-medium mt-1">Sections</div>
+                </div>
             </div>
-            <div class="stat-content">
-                <div class="stat-value" id="totalCitations">-</div>
-                <div class="stat-label">Citations</div>
+            <div class="flex items-center text-purple-100 text-sm">
+                <i class="fas fa-sitemap mr-2"></i>
+                <span>Structured</span>
+            </div>
+        </div>
+
+        <!-- Entities Card -->
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300 hover:shadow-3xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-tags text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalEntities">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-green-100 text-sm font-medium mt-1">Entities</div>
+                </div>
+            </div>
+            <div class="flex items-center text-green-100 text-sm">
+                <i class="fas fa-robot mr-2"></i>
+                <span>NLP Extracted</span>
+            </div>
+        </div>
+
+        <!-- Citations Card -->
+        <div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300 hover:shadow-3xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-link text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalCitations">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-orange-100 text-sm font-medium mt-1">Citations</div>
+                </div>
+            </div>
+            <div class="flex items-center text-orange-100 text-sm">
+                <i class="fas fa-project-diagram mr-2"></i>
+                <span>Cross-references</span>
             </div>
         </div>
     </div>
 
-    <!-- Charts -->
-    <div class="charts-grid">
-        <div class="chart-card">
-            <h3>Documents by Type</h3>
-            <div id="typeChart" class="chart-container"></div>
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <!-- Documents by Type Chart -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                    <i class="fas fa-chart-pie text-blue-600 mr-3"></i>
+                    Documents by Type
+                </h3>
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold" id="typeTotal">0</span>
+            </div>
+            <div id="typeChart" class="space-y-3">
+                <div class="flex items-center justify-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+                </div>
+            </div>
         </div>
 
-        <div class="chart-card">
-            <h3>Documents by Status</h3>
-            <div id="statusChart" class="chart-container"></div>
+        <!-- Documents by Status Chart -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                    <i class="fas fa-chart-bar text-purple-600 mr-3"></i>
+                    Documents by Status
+                </h3>
+                <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold" id="statusTotal">0</span>
+            </div>
+            <div id="statusChart" class="space-y-3">
+                <div class="flex items-center justify-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Recent Documents -->
-    <div class="section">
-        <h2>Recent Documents</h2>
-        <div class="documents-list" id="documentsList">
-            <div class="loading">
-                <i class="fas fa-spinner fa-spin"></i> Loading documents...
+    <!-- Recent Documents Section -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                <i class="fas fa-clock text-indigo-600 mr-3"></i>
+                Recent Documents
+            </h2>
+            <a href="/search" class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg hover:bg-indigo-200 transition-colors duration-200 font-semibold text-sm">
+                View All
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        <div id="documentsList" class="space-y-4">
+            <div class="flex items-center justify-center py-12">
+                <div class="text-center">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+                    <p class="text-gray-600">Loading documents...</p>
+                </div>
             </div>
         </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="/upload" class="group bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <i class="fas fa-upload text-2xl"></i>
+                </div>
+                <i class="fas fa-arrow-right text-2xl opacity-50 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Upload Document</h3>
+            <p class="text-blue-100 text-sm">Add new legislation or policy documents</p>
+        </a>
+
+        <a href="/search" class="group bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg p-6 text-white hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <i class="fas fa-search text-2xl"></i>
+                </div>
+                <i class="fas fa-arrow-right text-2xl opacity-50 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Search Documents</h3>
+            <p class="text-green-100 text-sm">Find documents with full-text search</p>
+        </a>
+
+        <a href="/" class="group bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl shadow-lg p-6 text-white hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <i class="fas fa-info-circle text-2xl"></i>
+                </div>
+                <i class="fas fa-arrow-right text-2xl opacity-50 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Learn More</h3>
+            <p class="text-orange-100 text-sm">Discover features and capabilities</p>
+        </a>
     </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
+// Animate numbers counting up
+function animateValue(id, start, end, duration) {
+    const obj = document.getElementById(id);
+    const range = end - start;
+    const increment = end > start ? 1 : -1;
+    const stepTime = Math.abs(Math.floor(duration / range));
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        obj.textContent = current.toLocaleString();
+        if (current === end) {
+            clearInterval(timer);
+        }
+    }, stepTime);
+}
+
 // Load statistics
 async function loadStats() {
     try {
         const response = await axios.get('/api/stats');
         const stats = response.data;
         
-        document.getElementById('totalDocs').textContent = stats.total_documents;
-        document.getElementById('totalSections').textContent = stats.total_sections;
-        document.getElementById('totalEntities').textContent = stats.total_entities;
-        document.getElementById('totalCitations').textContent = stats.total_citations;
+        // Animate stat numbers
+        animateValue('totalDocs', 0, stats.total_documents, 1000);
+        animateValue('totalSections', 0, stats.total_sections, 1200);
+        animateValue('totalEntities', 0, stats.total_entities, 1400);
+        animateValue('totalCitations', 0, stats.total_citations, 1600);
         
         // Render charts
         renderTypeChart(stats.by_type);
         renderStatusChart(stats.by_status);
     } catch (error) {
         console.error('Error loading stats:', error);
+        document.getElementById('totalDocs').textContent = '0';
+        document.getElementById('totalSections').textContent = '0';
+        document.getElementById('totalEntities').textContent = '0';
+        document.getElementById('totalCitations').textContent = '0';
     }
 }
 
 // Load recent documents
 async function loadDocuments() {
     try {
-        const response = await axios.get('/api/documents?per_page=10');
+        const response = await axios.get('/api/documents?per_page=8');
         const documents = response.data.documents;
         
         const container = document.getElementById('documentsList');
         
         if (documents.length === 0) {
-            container.innerHTML = '<p class="empty-state">No documents found. Upload your first document to get started!</p>';
+            container.innerHTML = `
+                <div class="text-center py-12">
+                    <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-inbox text-5xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">No documents yet</h3>
+                    <p class="text-gray-600 mb-6">Upload your first document to get started!</p>
+                    <a href="/upload" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-200 shadow-lg">
+                        <i class="fas fa-upload mr-2"></i>
+                        Upload Document
+                    </a>
+                </div>
+            `;
             return;
         }
         
-        container.innerHTML = documents.map(doc => `
-            <div class="document-card">
-                <div class="document-header">
-                    <h3><a href="/document/${doc.id}">${doc.title}</a></h3>
-                    <span class="badge badge-${doc.status.toLowerCase()}">${doc.status}</span>
-                </div>
-                <div class="document-meta">
-                    <span><i class="fas fa-tag"></i> ${doc.doc_type}</span>
-                    <span><i class="fas fa-language"></i> ${doc.language}</span>
-                    <span><i class="fas fa-calendar"></i> ${new Date(doc.created_at).toLocaleDateString()}</span>
-                </div>
-                ${doc.summary ? `<p class="document-summary">${doc.summary}</p>` : ''}
-                ${doc.keywords && doc.keywords.length > 0 ? `
-                    <div class="document-keywords">
-                        ${doc.keywords.map(kw => `<span class="keyword">${kw}</span>`).join('')}
+        const statusColors = {
+            'active': 'bg-green-100 text-green-800 border-green-200',
+            'repealed': 'bg-red-100 text-red-800 border-red-200',
+            'draft': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+            'superseded': 'bg-gray-100 text-gray-800 border-gray-200'
+        };
+        
+        container.innerHTML = documents.map((doc, index) => {
+            const statusColor = statusColors[doc.status.toLowerCase()] || 'bg-blue-100 text-blue-800 border-blue-200';
+            return `
+                <div class="group bg-gradient-to-r from-white to-gray-50 rounded-xl p-6 border-2 border-gray-100 hover:border-blue-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1" style="animation: slideIn 0.5s ease-out ${index * 0.1}s both;">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex-1">
+                            <a href="/document/${doc.id}" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-200 group-hover:underline">
+                                ${doc.title}
+                            </a>
+                        </div>
+                        <span class="ml-4 px-3 py-1 ${statusColor} border rounded-full text-xs font-semibold whitespace-nowrap">
+                            ${doc.status}
+                        </span>
                     </div>
-                ` : ''}
-            </div>
-        `).join('');
+                    
+                    <div class="flex flex-wrap gap-3 mb-3 text-sm text-gray-600">
+                        <span class="flex items-center">
+                            <i class="fas fa-tag text-blue-500 mr-2"></i>
+                            ${doc.doc_type}
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-language text-purple-500 mr-2"></i>
+                            ${doc.language.toUpperCase()}
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-calendar text-green-500 mr-2"></i>
+                            ${new Date(doc.created_at).toLocaleDateString()}
+                        </span>
+                    </div>
+                    
+                    ${doc.summary ? `
+                        <p class="text-gray-700 text-sm mb-3 line-clamp-2">${doc.summary}</p>
+                    ` : ''}
+                    
+                    ${doc.keywords && doc.keywords.length > 0 ? `
+                        <div class="flex flex-wrap gap-2">
+                            ${doc.keywords.slice(0, 5).map(kw => `
+                                <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium border border-blue-200">
+                                    ${kw}
+                                </span>
+                            `).join('')}
+                            ${doc.keywords.length > 5 ? `
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs font-medium">
+                                    +${doc.keywords.length - 5} more
+                                </span>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('');
     } catch (error) {
         console.error('Error loading documents:', error);
-        document.getElementById('documentsList').innerHTML = '<p class="error">Error loading documents</p>';
+        document.getElementById('documentsList').innerHTML = `
+            <div class="text-center py-12">
+                <i class="fas fa-exclamation-circle text-5xl text-red-500 mb-4"></i>
+                <p class="text-red-600 font-semibold">Error loading documents</p>
+            </div>
+        `;
     }
 }
 
-// Render charts
+// Render charts with beautiful bars
 function renderTypeChart(data) {
     const container = document.getElementById('typeChart');
     const total = Object.values(data).reduce((a, b) => a + b, 0);
     
-    container.innerHTML = Object.entries(data).map(([type, count]) => {
+    document.getElementById('typeTotal').textContent = total;
+    
+    const colors = [
+        'from-blue-400 to-blue-600',
+        'from-purple-400 to-purple-600',
+        'from-green-400 to-green-600',
+        'from-orange-400 to-orange-600',
+        'from-pink-400 to-pink-600',
+        'from-indigo-400 to-indigo-600'
+    ];
+    
+    container.innerHTML = Object.entries(data).map(([type, count], index) => {
         const percentage = (count / total * 100).toFixed(1);
+        const color = colors[index % colors.length];
         return `
-            <div class="chart-bar">
-                <div class="chart-label">${type}</div>
-                <div class="chart-bar-container">
-                    <div class="chart-bar-fill" style="width: ${percentage}%"></div>
+            <div class="group" style="animation: slideIn 0.5s ease-out ${index * 0.1}s both;">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-semibold text-gray-700">${type}</span>
+                    <span class="text-sm font-bold text-gray-900">${count}</span>
                 </div>
-                <div class="chart-value">${count}</div>
+                <div class="h-3 bg-gray-100 rounded-full overflow-hidden shadow-inner">
+                    <div class="h-full bg-gradient-to-r ${color} rounded-full transition-all duration-1000 ease-out shadow-lg" 
+                         style="width: 0%; animation: growBar 1s ease-out ${index * 0.1}s forwards;"
+                         data-width="${percentage}%"></div>
+                </div>
+                <div class="text-xs text-gray-500 mt-1">${percentage}%</div>
             </div>
         `;
     }).join('');
+    
+    // Animate bars
+    setTimeout(() => {
+        container.querySelectorAll('[data-width]').forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width');
+        });
+    }, 100);
 }
 
 function renderStatusChart(data) {
     const container = document.getElementById('statusChart');
     const total = Object.values(data).reduce((a, b) => a + b, 0);
     
-    container.innerHTML = Object.entries(data).map(([status, count]) => {
+    document.getElementById('statusTotal').textContent = total;
+    
+    const statusColors = {
+        'Active': 'from-green-400 to-green-600',
+        'Repealed': 'from-red-400 to-red-600',
+        'Draft': 'from-yellow-400 to-yellow-600',
+        'Superseded': 'from-gray-400 to-gray-600',
+        'Under Review': 'from-blue-400 to-blue-600'
+    };
+    
+    container.innerHTML = Object.entries(data).map(([status, count], index) => {
         const percentage = (count / total * 100).toFixed(1);
+        const color = statusColors[status] || 'from-blue-400 to-blue-600';
         return `
-            <div class="chart-bar">
-                <div class="chart-label">${status}</div>
-                <div class="chart-bar-container">
-                    <div class="chart-bar-fill" style="width: ${percentage}%"></div>
+            <div class="group" style="animation: slideIn 0.5s ease-out ${index * 0.1}s both;">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-semibold text-gray-700">${status}</span>
+                    <span class="text-sm font-bold text-gray-900">${count}</span>
                 </div>
-                <div class="chart-value">${count}</div>
+                <div class="h-3 bg-gray-100 rounded-full overflow-hidden shadow-inner">
+                    <div class="h-full bg-gradient-to-r ${color} rounded-full transition-all duration-1000 ease-out shadow-lg" 
+                         style="width: 0%; animation: growBar 1s ease-out ${index * 0.1}s forwards;"
+                         data-width="${percentage}%"></div>
+                </div>
+                <div class="text-xs text-gray-500 mt-1">${percentage}%</div>
             </div>
         `;
     }).join('');
+    
+    // Animate bars
+    setTimeout(() => {
+        container.querySelectorAll('[data-width]').forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width');
+        });
+    }, 100);
 }
 
 // Load data on page load
@@ -179,4 +423,30 @@ document.addEventListener('DOMContentLoaded', () => {
     loadDocuments();
 });
 </script>
+
+<style>
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    from {
+        width: 0%;
+    }
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+</style>
 {% endblock %}
