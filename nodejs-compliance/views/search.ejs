@@ -1,0 +1,225 @@
+<!-- Hero Header -->
+<div class="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Search Documents</h1>
+                <p class="text-xl text-blue-100">Find legislation and policy documents</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="w-20 h-20 bg-white/20 backdrop-blur-lg rounded-2xl flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-search text-4xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Search Bar -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+        <div class="flex gap-4">
+            <div class="flex-1">
+                <input type="text" id="searchInput" placeholder="Search documents..." class="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none text-lg">
+            </div>
+            <button id="searchBtn" class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all shadow-lg">
+                <i class="fas fa-search mr-2"></i> Search
+            </button>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="resultsContainer" class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">
+                <span id="resultsCount">All Documents</span>
+            </h2>
+        </div>
+        
+        <div id="searchResults" class="space-y-4">
+            <div class="text-center py-8 text-gray-500">
+                <i class="fas fa-search text-4xl mb-3"></i>
+                <p>Enter a search term to find documents</p>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination" class="mt-8 flex justify-center gap-2 hidden"></div>
+    </div>
+</div>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const searchResults = document.getElementById('searchResults');
+const resultsCount = document.getElementById('resultsCount');
+const pagination = document.getElementById('pagination');
+
+let currentPage = 1;
+let currentQuery = '';
+
+// Search on button click
+searchBtn.addEventListener('click', () => performSearch());
+
+// Search on Enter key
+searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        performSearch();
+    }
+});
+
+async function performSearch(page = 1) {
+    const query = searchInput.value.trim();
+    currentPage = page;
+    currentQuery = query;
+
+    if (!query) {
+        loadAllDocuments(page);
+        return;
+    }
+
+    searchResults.innerHTML = `
+        <div class="text-center py-8 text-gray-500">
+            <i class="fas fa-spinner fa-spin text-4xl mb-3"></i>
+            <p>Searching...</p>
+        </div>
+    `;
+
+    try {
+        const response = await axios.get(`/api/search?q=${encodeURIComponent(query)}&page=${page}&limit=10`);
+        const documents = response.data.data;
+
+        displayResults(documents, query);
+    } catch (error) {
+        console.error('Search error:', error);
+        searchResults.innerHTML = `
+            <div class="text-center py-8 text-red-500">
+                <i class="fas fa-exclamation-triangle text-4xl mb-3"></i>
+                <p>Error performing search</p>
+            </div>
+        `;
+    }
+}
+
+async function loadAllDocuments(page = 1) {
+    currentPage = page;
+    currentQuery = '';
+
+    searchResults.innerHTML = `
+        <div class="text-center py-8 text-gray-500">
+            <i class="fas fa-spinner fa-spin text-4xl mb-3"></i>
+            <p>Loading documents...</p>
+        </div>
+    `;
+
+    try {
+        const response = await axios.get(`/api/documents?page=${page}&limit=10`);
+        const documents = response.data.data;
+
+        displayResults(documents, null);
+    } catch (error) {
+        console.error('Load error:', error);
+        searchResults.innerHTML = `
+            <div class="text-center py-8 text-red-500">
+                <i class="fas fa-exclamation-triangle text-4xl mb-3"></i>
+                <p>Error loading documents</p>
+            </div>
+        `;
+    }
+}
+
+function displayResults(documents, query) {
+    if (documents.length === 0) {
+        resultsCount.textContent = 'No Results Found';
+        searchResults.innerHTML = `
+            <div class="text-center py-12">
+                <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+                <p class="text-gray-500 text-lg">No documents found</p>
+                ${query ? `<p class="text-gray-400 mt-2">Try a different search term</p>` : ''}
+            </div>
+        `;
+        pagination.classList.add('hidden');
+        return;
+    }
+
+    resultsCount.textContent = query ? `Search Results for "${query}"` : 'All Documents';
+
+    searchResults.innerHTML = documents.map(doc => `
+        <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-200 hover:border-blue-300">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">${highlightText(doc.document_name, query)}</h3>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        ${doc.category ? `<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">${doc.category}</span>` : ''}
+                        ${doc.authority ? `<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">${doc.authority}</span>` : ''}
+                    </div>
+                    ${doc.keywords ? `
+                        <p class="text-gray-600 text-sm mb-2">
+                            <i class="fas fa-tags mr-2"></i>
+                            ${doc.keywords.split(',').slice(0, 5).join(', ')}
+                        </p>
+                    ` : ''}
+                    <p class="text-gray-600 text-sm">
+                        <i class="fas fa-calendar mr-2"></i>
+                        ${new Date(doc.created_at).toLocaleDateString()}
+                    </p>
+                </div>
+                <a href="/document/${doc.id}" class="ml-4 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all">
+                    View
+                </a>
+            </div>
+        </div>
+    `).join('');
+
+    // Show pagination if needed
+    if (documents.length === 10) {
+        pagination.classList.remove('hidden');
+        updatePagination();
+    } else {
+        pagination.classList.add('hidden');
+    }
+}
+
+function highlightText(text, query) {
+    if (!query) return text;
+    const regex = new RegExp(`(${query})`, 'gi');
+    return text.replace(regex, '<mark class="bg-yellow-200">$1</mark>');
+}
+
+function updatePagination() {
+    const pages = [];
+    
+    if (currentPage > 1) {
+        pages.push(`
+            <button onclick="changePage(${currentPage - 1})" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        `);
+    }
+    
+    pages.push(`
+        <span class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium">
+            ${currentPage}
+        </span>
+    `);
+    
+    pages.push(`
+        <button onclick="changePage(${currentPage + 1})" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    `);
+    
+    pagination.innerHTML = pages.join('');
+}
+
+function changePage(page) {
+    if (currentQuery) {
+        performSearch(page);
+    } else {
+        loadAllDocuments(page);
+    }
+}
+
+// Load all documents on page load
+loadAllDocuments();
+</script>

@@ -4,7 +4,8 @@
 
 {% block content %}
 <!-- Loading State -->
-<div id="loadingState" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+<div id="loadingState"
+    class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
     <div class="text-center">
         <div class="inline-block relative mb-8">
             <div class="w-32 h-32 border-8 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
@@ -25,30 +26,30 @@
 
 {% block extra_js %}
 <script>
-const documentId = '{{ document_id }}';
+    const documentId = '{{ document_id }}';
 
-async function loadDocument() {
-    const loadingState = document.getElementById('loadingState');
-    const documentContent = document.getElementById('documentContent');
-    
-    try {
-        const response = await axios.get(`/api/documents/${documentId}`);
-        const doc = response.data;
-        
-        // Hide loading, show content
-        loadingState.classList.add('hidden');
-        documentContent.classList.remove('hidden');
-        
-        // Get status badge color
-        const statusColors = {
-            'active': 'bg-green-100 text-green-800 border-green-200',
-            'repealed': 'bg-red-100 text-red-800 border-red-200',
-            'draft': 'bg-yellow-100 text-yellow-800 border-yellow-200',
-            'superseded': 'bg-gray-100 text-gray-800 border-gray-200'
-        };
-        const statusColor = statusColors[doc.status.toLowerCase()] || 'bg-blue-100 text-blue-800 border-blue-200';
-        
-        documentContent.innerHTML = `
+    async function loadDocument() {
+        const loadingState = document.getElementById('loadingState');
+        const documentContent = document.getElementById('documentContent');
+
+        try {
+            const response = await axios.get(`/api/documents/${documentId}`);
+            const doc = response.data;
+
+            // Hide loading, show content
+            loadingState.classList.add('hidden');
+            documentContent.classList.remove('hidden');
+
+            // Get status badge color
+            const statusColors = {
+                'active': 'bg-green-100 text-green-800 border-green-200',
+                'repealed': 'bg-red-100 text-red-800 border-red-200',
+                'draft': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'superseded': 'bg-gray-100 text-gray-800 border-gray-200'
+            };
+            const statusColor = statusColors[doc.status.toLowerCase()] || 'bg-blue-100 text-blue-800 border-blue-200';
+
+            documentContent.innerHTML = `
             <!-- Hero Header -->
             <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white py-12">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -278,12 +279,12 @@ async function loadDocument() {
                 </div>
             </div>
         `;
-        
-    } catch (error) {
-        console.error('Error loading document:', error);
-        loadingState.classList.add('hidden');
-        documentContent.classList.remove('hidden');
-        documentContent.innerHTML = `
+
+        } catch (error) {
+            console.error('Error loading document:', error);
+            loadingState.classList.add('hidden');
+            documentContent.classList.remove('hidden');
+            documentContent.innerHTML = `
             <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-pink-50">
                 <div class="text-center max-w-md mx-auto px-4">
                     <div class="w-32 h-32 bg-gradient-to-br from-red-400 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl">
@@ -298,32 +299,32 @@ async function loadDocument() {
                 </div>
             </div>
         `;
+        }
     }
-}
 
-function getEntityGroups(entities) {
-    const groups = {};
-    entities.forEach(entity => {
-        if (!groups[entity.type]) {
-            groups[entity.type] = [];
-        }
-        if (!groups[entity.type].includes(entity.text)) {
-            groups[entity.type].push(entity.text);
-        }
-    });
-    
-    const entityColors = {
-        'PERSON': 'bg-blue-100 text-blue-800 border-blue-200',
-        'ORG': 'bg-green-100 text-green-800 border-green-200',
-        'LAW': 'bg-purple-100 text-purple-800 border-purple-200',
-        'DATE': 'bg-amber-100 text-amber-800 border-amber-200',
-        'LOCATION': 'bg-red-100 text-red-800 border-red-200',
-        'MONEY': 'bg-emerald-100 text-emerald-800 border-emerald-200'
-    };
-    
-    return Object.entries(groups).map(([type, items]) => {
-        const color = entityColors[type] || 'bg-gray-100 text-gray-800 border-gray-200';
-        return `
+    function getEntityGroups(entities) {
+        const groups = {};
+        entities.forEach(entity => {
+            if (!groups[entity.type]) {
+                groups[entity.type] = [];
+            }
+            if (!groups[entity.type].includes(entity.text)) {
+                groups[entity.type].push(entity.text);
+            }
+        });
+
+        const entityColors = {
+            'PERSON': 'bg-blue-100 text-blue-800 border-blue-200',
+            'ORG': 'bg-green-100 text-green-800 border-green-200',
+            'LAW': 'bg-purple-100 text-purple-800 border-purple-200',
+            'DATE': 'bg-amber-100 text-amber-800 border-amber-200',
+            'LOCATION': 'bg-red-100 text-red-800 border-red-200',
+            'MONEY': 'bg-emerald-100 text-emerald-800 border-emerald-200'
+        };
+
+        return Object.entries(groups).map(([type, items]) => {
+            const color = entityColors[type] || 'bg-gray-100 text-gray-800 border-gray-200';
+            return `
             <div class="mb-4">
                 <h4 class="text-sm font-bold text-gray-700 mb-2 flex items-center">
                     <span class="w-2 h-2 rounded-full ${color.split(' ')[0]} mr-2"></span>
@@ -344,48 +345,48 @@ function getEntityGroups(entities) {
                 </div>
             </div>
         `;
-    }).join('');
-}
-
-function toggleSection(index) {
-    const section = document.getElementById(`section-${index}`);
-    const preview = document.getElementById(`preview-${index}`);
-    const chevron = document.getElementById(`chevron-${index}`);
-    
-    if (section.classList.contains('hidden')) {
-        section.classList.remove('hidden');
-        preview.classList.add('hidden');
-        chevron.style.transform = 'rotate(180deg)';
-    } else {
-        section.classList.add('hidden');
-        preview.classList.remove('hidden');
-        chevron.style.transform = 'rotate(0deg)';
+        }).join('');
     }
-}
 
-function copyText() {
-    const text = document.getElementById('fullText').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-        // Show toast notification
-        const toast = document.createElement('div');
-        toast.className = 'fixed top-4 right-4 px-6 py-4 bg-green-500 text-white rounded-xl shadow-2xl z-50 transform transition-all duration-300';
-        toast.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Text copied to clipboard!';
-        document.body.appendChild(toast);
-        
+    function toggleSection(index) {
+        const section = document.getElementById(`section-${index}`);
+        const preview = document.getElementById(`preview-${index}`);
+        const chevron = document.getElementById(`chevron-${index}`);
+
+        if (section.classList.contains('hidden')) {
+            section.classList.remove('hidden');
+            preview.classList.add('hidden');
+            chevron.style.transform = 'rotate(180deg)';
+        } else {
+            section.classList.add('hidden');
+            preview.classList.remove('hidden');
+            chevron.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    function copyText() {
+        const text = document.getElementById('fullText').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            // Show toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 px-6 py-4 bg-green-500 text-white rounded-xl shadow-2xl z-50 transform transition-all duration-300';
+            toast.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Text copied to clipboard!';
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadDocument();
+
+        // Hide loading state after animation
         setTimeout(() => {
-            toast.style.opacity = '0';
-            setTimeout(() => toast.remove(), 300);
-        }, 2000);
+            document.getElementById('loadingState').style.opacity = '1';
+        }, 100);
     });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    loadDocument();
-    
-    // Hide loading state after animation
-    setTimeout(() => {
-        document.getElementById('loadingState').style.opacity = '1';
-    }, 100);
-});
 </script>
 {% endblock %}

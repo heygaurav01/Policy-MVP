@@ -1,0 +1,168 @@
+<!-- Hero Header -->
+<div class="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Dashboard</h1>
+                <p class="text-xl text-blue-100">Overview of your document collection</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="w-20 h-20 bg-white/20 backdrop-blur-lg rounded-2xl flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-chart-line text-4xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <!-- Total Documents Card -->
+        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-file-alt text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalDocs">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-blue-100 text-sm font-medium mt-1">Total Documents</div>
+                </div>
+            </div>
+            <div class="flex items-center text-blue-100 text-sm">
+                <i class="fas fa-arrow-up mr-2"></i>
+                <span>All time</span>
+            </div>
+        </div>
+
+        <!-- Sections Card -->
+        <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-list text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalSections">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-purple-100 text-sm font-medium mt-1">Sections</div>
+                </div>
+            </div>
+            <div class="flex items-center text-purple-100 text-sm">
+                <i class="fas fa-sitemap mr-2"></i>
+                <span>Structured</span>
+            </div>
+        </div>
+
+        <!-- Definitions Card -->
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-2xl p-6 text-white transform hover:scale-105 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                    <i class="fas fa-book text-3xl"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-extrabold" id="totalDefinitions">
+                        <span class="inline-block animate-pulse">-</span>
+                    </div>
+                    <div class="text-green-100 text-sm font-medium mt-1">Definitions</div>
+                </div>
+            </div>
+            <div class="flex items-center text-green-100 text-sm">
+                <i class="fas fa-tags mr-2"></i>
+                <span>Extracted</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Documents -->
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-3xl font-bold text-gray-900">Recent Documents</h2>
+            <a href="/search" class="text-blue-600 hover:text-blue-700 font-medium flex items-center">
+                View All <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+        <div id="recentDocuments" class="space-y-4">
+            <div class="text-center py-8 text-gray-500">
+                <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                <p>Loading documents...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Load statistics
+async function loadStats() {
+    try {
+        const response = await axios.get('/api/stats');
+        const stats = response.data.data;
+        
+        document.getElementById('totalDocs').textContent = stats.totalDocuments || 0;
+        document.getElementById('totalSections').textContent = stats.totalSections || 0;
+        document.getElementById('totalDefinitions').textContent = stats.totalDefinitions || 0;
+    } catch (error) {
+        console.error('Error loading stats:', error);
+    }
+}
+
+// Load recent documents
+async function loadRecentDocuments() {
+    try {
+        const response = await axios.get('/api/documents?limit=5');
+        const documents = response.data.data;
+        
+        const container = document.getElementById('recentDocuments');
+        
+        if (documents.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-12">
+                    <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500 text-lg">No documents yet</p>
+                    <a href="/upload" class="inline-block mt-4 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Upload Your First Document
+                    </a>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = documents.map(doc => `
+            <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-200 hover:border-blue-300">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">${doc.document_name}</h3>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            ${doc.category ? `<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">${doc.category}</span>` : ''}
+                            ${doc.authority ? `<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">${doc.authority}</span>` : ''}
+                        </div>
+                        <p class="text-gray-600 text-sm">
+                            <i class="fas fa-calendar mr-2"></i>
+                            ${new Date(doc.created_at).toLocaleDateString()}
+                        </p>
+                    </div>
+                    <a href="/document/${doc.id}" class="ml-4 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all">
+                        View
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading documents:', error);
+        document.getElementById('recentDocuments').innerHTML = `
+            <div class="text-center py-8 text-red-500">
+                <i class="fas fa-exclamation-triangle text-3xl mb-3"></i>
+                <p>Error loading documents</p>
+            </div>
+        `;
+    }
+}
+
+// Load data on page load
+loadStats();
+loadRecentDocuments();
+</script>

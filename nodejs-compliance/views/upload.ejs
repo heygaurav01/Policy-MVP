@@ -1,0 +1,235 @@
+<!-- Hero Header -->
+<div class="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Upload Document</h1>
+                <p class="text-xl text-blue-100">Add new legislation or policy documents</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="w-20 h-20 bg-white/20 backdrop-blur-lg rounded-2xl flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-upload text-4xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Upload Area -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+        <div id="uploadArea" class="border-4 border-dashed border-gray-300 rounded-2xl p-12 text-center hover:border-blue-500 transition-all duration-300 cursor-pointer bg-gray-50 hover:bg-blue-50">
+            <div class="mb-6">
+                <i class="fas fa-cloud-upload-alt text-6xl text-gray-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Drag & Drop Files Here</h3>
+            <p class="text-gray-600 mb-4">or click to browse</p>
+            <p class="text-sm text-gray-500">Supported formats: PDF, DOCX, TXT, HTML (Max 50MB)</p>
+            <input type="file" id="fileInput" multiple accept=".pdf,.docx,.doc,.txt,.html,.htm" class="hidden">
+        </div>
+
+        <!-- Selected Files -->
+        <div id="fileList" class="mt-6 space-y-3"></div>
+
+        <!-- Upload Button -->
+        <div class="mt-6 flex gap-4">
+            <button id="uploadBtn" disabled class="flex-1 px-6 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
+                <i class="fas fa-upload mr-2"></i> Upload Files
+            </button>
+            <button id="clearBtn" disabled class="px-6 py-4 bg-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fas fa-times mr-2"></i> Clear
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div id="progressContainer" class="mt-6 hidden">
+            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="progressText" class="text-center text-sm text-gray-600 mt-2">Uploading...</p>
+        </div>
+
+        <!-- Messages -->
+        <div id="messageContainer" class="mt-6"></div>
+    </div>
+
+    <!-- Upload Results -->
+    <div id="resultsContainer" class="hidden bg-white rounded-2xl shadow-xl p-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Upload Results</h3>
+        <div id="results" class="space-y-3"></div>
+    </div>
+</div>
+
+<script>
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+const uploadBtn = document.getElementById('uploadBtn');
+const clearBtn = document.getElementById('clearBtn');
+const fileList = document.getElementById('fileList');
+const messageContainer = document.getElementById('messageContainer');
+const progressContainer = document.getElementById('progressContainer');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+const resultsContainer = document.getElementById('resultsContainer');
+const results = document.getElementById('results');
+
+let selectedFiles = [];
+
+// Click to browse
+uploadArea.addEventListener('click', () => fileInput.click());
+
+// Drag and drop
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('border-blue-500', 'bg-blue-50');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('border-blue-500', 'bg-blue-50');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('border-blue-500', 'bg-blue-50');
+    handleFiles(e.dataTransfer.files);
+});
+
+// File input change
+fileInput.addEventListener('change', (e) => {
+    handleFiles(e.target.files);
+});
+
+function handleFiles(files) {
+    selectedFiles = Array.from(files);
+    displayFiles();
+    uploadBtn.disabled = selectedFiles.length === 0;
+    clearBtn.disabled = selectedFiles.length === 0;
+}
+
+function displayFiles() {
+    fileList.innerHTML = selectedFiles.map((file, index) => `
+        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+                <div>
+                    <p class="font-medium text-gray-900">${file.name}</p>
+                    <p class="text-sm text-gray-500">${formatFileSize(file.size)}</p>
+                </div>
+            </div>
+            <button onclick="removeFile(${index})" class="text-red-600 hover:text-red-700">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    `).join('');
+}
+
+function removeFile(index) {
+    selectedFiles.splice(index, 1);
+    displayFiles();
+    uploadBtn.disabled = selectedFiles.length === 0;
+    clearBtn.disabled = selectedFiles.length === 0;
+}
+
+clearBtn.addEventListener('click', () => {
+    selectedFiles = [];
+    fileInput.value = '';
+    displayFiles();
+    uploadBtn.disabled = true;
+    clearBtn.disabled = true;
+    messageContainer.innerHTML = '';
+    resultsContainer.classList.add('hidden');
+});
+
+uploadBtn.addEventListener('click', async () => {
+    if (selectedFiles.length === 0) return;
+
+    uploadBtn.disabled = true;
+    clearBtn.disabled = true;
+    progressContainer.classList.remove('hidden');
+    messageContainer.innerHTML = '';
+    resultsContainer.classList.add('hidden');
+
+    const formData = new FormData();
+    selectedFiles.forEach(file => {
+        formData.append('files', file);
+    });
+
+    try {
+        const response = await axios.post('/api/upload-multiple', formData, {
+            onUploadProgress: (progressEvent) => {
+                const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                progressBar.style.width = percentCompleted + '%';
+                progressText.textContent = `Uploading... ${percentCompleted}%`;
+            }
+        });
+
+        const result = response.data;
+
+        if (result.success) {
+            showMessage('success', result.message);
+            displayResults(result.results);
+            selectedFiles = [];
+            fileInput.value = '';
+            displayFiles();
+        } else {
+            showMessage('error', result.error || 'Upload failed');
+        }
+
+    } catch (error) {
+        showMessage('error', 'Upload failed: ' + (error.response?.data?.error || error.message));
+    } finally {
+        progressContainer.classList.add('hidden');
+        progressBar.style.width = '0%';
+        uploadBtn.disabled = false;
+        clearBtn.disabled = false;
+    }
+});
+
+function displayResults(resultsList) {
+    resultsContainer.classList.remove('hidden');
+    results.innerHTML = resultsList.map(result => `
+        <div class="p-4 rounded-lg border ${result.success ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${result.success ? 'fa-check-circle text-green-600' : 'fa-times-circle text-red-600'} text-xl"></i>
+                    <div>
+                        <p class="font-medium ${result.success ? 'text-green-900' : 'text-red-900'}">${result.filename}</p>
+                        ${result.success ? `
+                            <p class="text-sm text-green-700">
+                                ${result.stats.sectionsCount} sections, ${result.stats.definitionsCount} definitions
+                            </p>
+                        ` : `
+                            <p class="text-sm text-red-700">${result.error}</p>
+                        `}
+                    </div>
+                </div>
+                ${result.success ? `
+                    <a href="/document/${result.documentId}" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm">
+                        View
+                    </a>
+                ` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+function showMessage(type, message) {
+    const bgColor = type === 'success' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800';
+    const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+    
+    messageContainer.innerHTML = `
+        <div class="p-4 rounded-lg border ${bgColor} flex items-center space-x-3">
+            <i class="fas ${icon} text-xl"></i>
+            <p class="font-medium">${message}</p>
+        </div>
+    `;
+}
+
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+</script>

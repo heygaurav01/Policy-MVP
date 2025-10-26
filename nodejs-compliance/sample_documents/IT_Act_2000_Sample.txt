@@ -1,0 +1,127 @@
+THE INFORMATION TECHNOLOGY ACT, 2000
+
+An Act to provide legal recognition for transactions carried out by means of electronic data interchange and other means of electronic communication, commonly referred to as "electronic commerce", which involve the use of alternatives to paper-based methods of communication and storage of information, to facilitate electronic filing of documents with the Government agencies.
+
+Published by: Ministry of Electronics and Information Technology
+Category: Act
+Date: 09/06/2000
+
+CHAPTER I
+PRELIMINARY
+
+Section 1. Short title, extent and commencement
+
+(1) This Act may be called the Information Technology Act, 2000.
+(2) It extends to the whole of India and also applies to any offence or contravention thereunder committed outside India by any person.
+
+Section 2. Definitions
+
+In this Act, unless the context otherwise requires:
+
+(a) "access" means gaining entry into, instructing or communicating with the logical, arithmetical, or memory function resources of a computer, computer system or computer network;
+
+(b) "addressee" means a person who is intended by the originator to receive the electronic record but does not include any intermediary;
+
+(c) "adjudicating officer" means an adjudicating officer appointed under sub-section (1) of section 46;
+
+(d) "affixing digital signature" means adoption of any methodology or procedure by a person for the purpose of authenticating an electronic record by means of digital signature;
+
+(e) "asymmetric crypto system" means a system of a secure key pair consisting of a private key for creating a digital signature and a public key to verify the digital signature;
+
+(f) "Certifying Authority" means a person who has been granted a licence to issue a Digital Signature Certificate under section 24;
+
+(g) "certification practice statement" means a statement issued by a Certifying Authority to specify the practices that the Certifying Authority employs in issuing Digital Signature Certificates;
+
+(h) "computer" means any electronic, magnetic, optical or other high-speed data processing device or system which performs logical, arithmetic, and memory functions by manipulations of electronic, magnetic or optical impulses, and includes all input, output, processing, storage, computer software, or communication facilities which are connected or related to the computer in a computer system or computer network;
+
+CHAPTER II
+DIGITAL SIGNATURE AND ELECTRONIC SIGNATURE
+
+Section 3. Authentication of electronic records
+
+(1) Subject to the provisions of this section any subscriber may authenticate an electronic record by affixing his digital signature.
+
+(2) The authentication of the electronic record shall be effected by the use of asymmetric crypto system and hash function which envelop and transform the initial electronic record into another electronic record.
+
+Section 4. Legal recognition of electronic records
+
+Where any law provides that information or any other matter shall be in writing or in the typewritten or printed form, then, notwithstanding anything contained in such law, such requirement shall be deemed to have been satisfied if such information or matter is rendered or made available in an electronic form.
+
+CHAPTER III
+ELECTRONIC GOVERNANCE
+
+Section 5. Legal recognition of digital signatures
+
+Where any law provides that information or any other matter shall be authenticated by affixing the signature or any document shall be signed or bear the signature of any person, then, notwithstanding anything contained in such law, such requirement shall be deemed to have been satisfied, if such information or matter is authenticated by means of digital signature affixed in such manner as may be prescribed by the Central Government.
+
+Section 6. Use of electronic records and digital signatures in Government and its agencies
+
+(1) Where any law provides for the filing of any form, application or any other document with any office, authority, body or agency owned or controlled by the appropriate Government in a particular manner, or the issue or grant of any licence, permit, sanction or approval by whatever name called in a particular manner, or the payment of money in a particular manner, then, notwithstanding anything contained in any other law for the time being in force, such requirement shall be deemed to have been satisfied if such filing, issue, grant or payment, as the case may be, is effected by means of such electronic form as may be prescribed by the appropriate Government.
+
+CHAPTER IV
+ATTRIBUTION, ACKNOWLEDGMENT AND DISPATCH OF ELECTRONIC RECORDS
+
+Section 11. Attribution of electronic records
+
+An electronic record shall be attributed to the originator if it was sent by the originator himself, or by a person who had the authority to act on behalf of the originator in respect of that electronic record, or by an information system programmed by or on behalf of the originator to operate automatically.
+
+CHAPTER V
+SECURE ELECTRONIC RECORDS AND SECURE DIGITAL SIGNATURES
+
+Section 14. Secure electronic record
+
+Where any security procedure has been applied to an electronic record at a specific point of time, then such record shall be deemed to be a secure electronic record from such point of time to the time of verification.
+
+CHAPTER XI
+OFFENCES
+
+Section 43. Penalty for damage to computer, computer system, etc.
+
+If any person without permission of the owner or any other person who is in charge of a computer, computer system or computer network:
+
+(a) accesses or secures access to such computer, computer system or computer network or computer resource;
+(b) downloads, copies or extracts any data, computer data base or information from such computer, computer system or computer network including information or data held or stored in any removable storage medium;
+(c) introduces or causes to be introduced any computer contaminant or computer virus into any computer, computer system or computer network;
+(d) damages or causes to be damaged any computer, computer system or computer network, data, computer data base or any other programmes residing in such computer, computer system or computer network;
+(e) disrupts or causes disruption of any computer, computer system or computer network;
+(f) denies or causes the denial of access to any person authorised to access any computer, computer system or computer network by any means;
+(g) provides any assistance to any person to facilitate access to a computer, computer system or computer network in contravention of the provisions of this Act, rules or regulations made thereunder;
+(h) charges the services availed of by a person to the account of another person by tampering with or manipulating any computer, computer system, or computer network;
+
+then he shall be liable to pay damages by way of compensation to the person so affected.
+
+Section 65. Tampering with computer source documents
+
+Whoever knowingly or intentionally conceals, destroys or alters or intentionally or knowingly causes another to conceal, destroy or alter any computer source code used for a computer, computer programme, computer system or computer network, when the computer source code is required to be kept or maintained by law for the time being in force, shall be punishable with imprisonment up to three years, or with fine which may extend up to two lakh rupees, or with both.
+
+Section 66. Computer related offences
+
+If any person, dishonestly or fraudulently, does any act referred to in section 43, he shall be punishable with imprisonment for a term which may extend to three years or with fine which may extend to five lakh rupees or with both.
+
+Section 67. Publishing of information which is obscene in electronic form
+
+Whoever publishes or transmits or causes to be published or transmitted in the electronic form, any material which is lascivious or appeals to the prurient interest or if its effect is such as to tend to deprave and corrupt persons who are likely, having regard to all relevant circumstances, to read, see or hear the matter contained or embodied in it, shall be punished on first conviction with imprisonment of either description for a term which may extend to three years and with fine which may extend to five lakh rupees and in the event of second or subsequent conviction with imprisonment of either description for a term which may extend to five years and also with fine which may extend to ten lakh rupees.
+
+CHAPTER XII
+PENALTIES AND ADJUDICATION
+
+Section 72. Breach of confidentiality and privacy
+
+Save as otherwise provided in this Act or any other law for the time being in force, if any person who, in pursuance of any of the powers conferred under this Act, rules or regulations made thereunder, has secured access to any electronic record, book, register, correspondence, information, document or other material without the consent of the person concerned discloses such electronic record, book, register, correspondence, information, document or other material to any other person shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both.
+
+Section 73. Penalty for publishing Digital Signature Certificate false in certain particulars
+
+(1) No person shall publish a Digital Signature Certificate or otherwise make it available to any other person with the knowledge that the Certifying Authority listed in the certificate has not issued it, or the subscriber listed in the certificate has not accepted it, or the certificate has been revoked or suspended, unless such publication is for the purpose of verifying a digital signature created prior to such suspension or revocation.
+
+(2) Any person who contravenes the provisions of sub-section (1) shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both.
+
+CHAPTER XIII
+APPELLATE TRIBUNAL
+
+Section 48. Establishment of Cyber Appellate Tribunal
+
+(1) The Central Government shall, by notification, establish one or more appellate tribunals to be known as the Cyber Appellate Tribunal.
+
+(2) The Central Government shall also specify, in the notification referred to in sub-section (1), the matters and places in relation to which the Cyber Appellate Tribunal may exercise jurisdiction.
+
+END OF DOCUMENT
